@@ -7,8 +7,8 @@ const hero = document.getElementById('hero');
 // --- 场景、相机、渲染器 ---
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(50, hero.offsetWidth / hero.offsetHeight, 0.1, 100);
-camera.position.set(1.8, 0.1, 7.5);
-camera.lookAt(0.6, 0, 0);
+camera.position.set(2.3, 0.1, 7.5);
+camera.lookAt(2.0, 0, 0);
 
 const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
 renderer.setSize(hero.offsetWidth, hero.offsetHeight);
@@ -66,7 +66,7 @@ scene.add(bgSphere);
 
 // --- 角色卡片组 ---
 const characterGroup = new THREE.Group();
-characterGroup.position.set(0.6, 0, 0); // 偏右放置
+characterGroup.position.set(2.0, 0, 0); // 明确偏右
 scene.add(characterGroup);
 
 // 卡片 - 用 ShaderMaterial 做椭圆软遮罩抠像
@@ -279,9 +279,9 @@ function animate() {
     bgMat.uniforms.uTime.value = time;
 
     // 相机微动
-    camera.position.x += (mouse.x * 0.3 - camera.position.x + 1.8) * 0.02;
+    camera.position.x += (mouse.x * 0.3 - camera.position.x + 2.3) * 0.02;
     camera.position.y += (-mouse.y * 0.2 - camera.position.y + scrollProgress * 0.3) * 0.02;
-    camera.lookAt(0.6, 0, 0);
+    camera.lookAt(2.0, 0, 0);
 
     // 滚动视差
     updateParallax();
@@ -291,13 +291,18 @@ function animate() {
 }
 
 // --- 响应式 ---
-window.addEventListener('resize', () => {
+function handleResize() {
     const w = hero.offsetWidth;
     const h = hero.offsetHeight;
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     renderer.setSize(w, h);
-});
+    // 小屏幕时人物往中间靠一点
+    const isMobile = w < 768;
+    characterGroup.position.x = isMobile ? 0.5 : 2.0;
+}
+window.addEventListener('resize', handleResize);
+handleResize();
 
 // 启动
 animate();
