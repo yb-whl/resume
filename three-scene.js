@@ -7,8 +7,8 @@ const hero = document.getElementById('hero');
 // --- 场景、相机、渲染器 ---
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(50, hero.offsetWidth / hero.offsetHeight, 0.1, 100);
-camera.position.set(2.3, 0.1, 7.5);
-camera.lookAt(2.0, 0, 0);
+camera.position.set(4.5, 0.0, 8.0);
+camera.lookAt(4.0, -0.2, 0);
 
 const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
 renderer.setSize(hero.offsetWidth, hero.offsetHeight);
@@ -66,12 +66,12 @@ scene.add(bgSphere);
 
 // --- 角色卡片组 ---
 const characterGroup = new THREE.Group();
-characterGroup.position.set(2.0, 0, 0); // 明确偏右
+characterGroup.position.set(4.0, -0.2, -0.5); // 占右侧半屏
 scene.add(characterGroup);
 
 // 卡片 - 用 ShaderMaterial 做椭圆软遮罩抠像
-const cardW = 3.0;
-const cardH = 3.8;
+const cardW = 5.2;
+const cardH = 6.6;
 const cardGeom = new THREE.PlaneGeometry(cardW, cardH);
 
 // 遮罩参数（椭圆形，聚焦人物）
@@ -146,28 +146,28 @@ function createRing(radius, tubeRadius, color, opacity) {
 }
 
 // 后方的环
-const ring1 = createRing(2.0, 0.015, 0xd4a87c, 0.45);
-ring1.position.z = -0.8;
+const ring1 = createRing(3.4, 0.02, 0xd4a87c, 0.45);
+ring1.position.z = -1.0;
 ring1.rotation.x = Math.PI * 0.3;
 characterGroup.add(ring1);
 ornaments.push({ mesh: ring1, baseRotX: Math.PI * 0.3, speed: 0.3, offset: 0 });
 
-const ring2 = createRing(2.2, 0.01, 0xe8a87c, 0.3);
-ring2.position.z = -0.5;
+const ring2 = createRing(3.7, 0.015, 0xe8a87c, 0.3);
+ring2.position.z = -0.6;
 ring2.rotation.x = Math.PI * 0.6;
 ring2.rotation.y = Math.PI * 0.2;
 characterGroup.add(ring2);
 ornaments.push({ mesh: ring2, baseRotX: Math.PI * 0.6, speed: -0.4, offset: 1 });
 
 // 前方的环
-const ring3 = createRing(1.7, 0.012, 0xc6754d, 0.35);
-ring3.position.z = 0.6;
+const ring3 = createRing(2.9, 0.018, 0xc6754d, 0.35);
+ring3.position.z = 0.8;
 ring3.rotation.x = Math.PI * 0.15;
 characterGroup.add(ring3);
 ornaments.push({ mesh: ring3, baseRotX: Math.PI * 0.15, speed: 0.5, offset: 2 });
 
 // 发光底环
-const glowRing = createRing(2.15, 0.04, 0xf0c9a0, 0.2);
+const glowRing = createRing(3.6, 0.06, 0xf0c9a0, 0.18);
 glowRing.position.z = -0.1;
 characterGroup.add(glowRing);
 ornaments.push({ mesh: glowRing, baseRotX: 0, speed: -0.2, offset: 3 });
@@ -279,9 +279,9 @@ function animate() {
     bgMat.uniforms.uTime.value = time;
 
     // 相机微动
-    camera.position.x += (mouse.x * 0.3 - camera.position.x + 2.3) * 0.02;
+    camera.position.x += (mouse.x * 0.3 - camera.position.x + 4.5) * 0.02;
     camera.position.y += (-mouse.y * 0.2 - camera.position.y + scrollProgress * 0.3) * 0.02;
-    camera.lookAt(2.0, 0, 0);
+    camera.lookAt(4.0, -0.2, 0);
 
     // 滚动视差
     updateParallax();
@@ -297,9 +297,10 @@ function handleResize() {
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     renderer.setSize(w, h);
-    // 小屏幕时人物往中间靠一点
+    // 小屏幕时缩小并居中
     const isMobile = w < 768;
-    characterGroup.position.x = isMobile ? 0.5 : 2.0;
+    characterGroup.position.set(isMobile ? 0.5 : 4.0, isMobile ? 0 : -0.2, isMobile ? 0 : -0.5);
+    characterGroup.scale.setScalar(isMobile ? 0.65 : 1);
 }
 window.addEventListener('resize', handleResize);
 handleResize();
