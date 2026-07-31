@@ -122,90 +122,133 @@ body {
     transition: var(--transition);
 }
 
-/* ===== Hero ===== */
+/* ===== Hero 3D ===== */
 .hero {
     min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 120px 24px 80px;
     position: relative;
     overflow: hidden;
-    max-width: 1100px;
     margin: 0 auto;
-    gap: 60px;
 }
 
-#heroCanvas {
+/* Three.js 画布 */
+#three-container {
     position: absolute;
     inset: 0;
-    width: 100%;
-    height: 100%;
     z-index: 0;
+}
+
+#three-container canvas {
+    display: block;
+}
+
+/* 视差背景层 */
+.parallax-layer {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    will-change: transform;
+}
+
+.parallax-bg-1 {
+    width: 500px;
+    height: 500px;
+    top: -15%;
+    right: -8%;
+    background: radial-gradient(circle, rgba(232, 168, 124, 0.12) 0%, transparent 70%);
+}
+
+.parallax-bg-2 {
+    width: 350px;
+    height: 350px;
+    bottom: -8%;
+    left: -5%;
+    background: radial-gradient(circle, rgba(212, 149, 107, 0.1) 0%, transparent 70%);
+}
+
+.parallax-bg-3 {
+    width: 200px;
+    height: 200px;
+    top: 40%;
+    left: 55%;
+    background: radial-gradient(circle, rgba(240, 201, 160, 0.15) 0%, transparent 70%);
+}
+
+/* 人物信息覆盖层 */
+.hero-overlay {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1100px;
+    padding: 120px 24px 80px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
     pointer-events: none;
 }
 
-.hero-bg-shape {
-    position: absolute;
-    top: -200px;
-    right: -100px;
-    width: 600px;
-    height: 600px;
-    background: radial-gradient(circle, rgba(232, 168, 124, 0.15) 0%, transparent 70%);
-    border-radius: 50%;
-    pointer-events: none;
+.hero-overlay .hero-content {
+    pointer-events: auto;
 }
 
 .hero-content {
-    flex: 1;
-    position: relative;
-    z-index: 1;
-    z-index: 1;
+    flex: 0 0 auto;
+    max-width: 460px;
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(232, 168, 124, 0.2);
+    border-radius: 24px;
+    padding: 40px 36px;
+    box-shadow: 0 8px 40px rgba(61, 44, 42, 0.06);
 }
 
 .hero-greeting {
-    font-size: 1.2rem;
+    font-size: 1.1rem;
     color: var(--brown-light);
-    margin-bottom: 8px;
+    margin-bottom: 6px;
 }
 
 .hero-name {
-    font-size: 3.5rem;
+    font-size: 3.2rem;
     font-weight: 700;
     color: var(--brown);
     line-height: 1.2;
-    margin-bottom: 12px;
+    margin-bottom: 8px;
     letter-spacing: 4px;
 }
 
 .hero-title {
-    font-size: 1.4rem;
+    font-size: 1.3rem;
     color: var(--terracotta);
-    font-weight: 500;
-    margin-bottom: 8px;
+    font-weight: 600;
+    margin-bottom: 6px;
 }
 
 .hero-tagline {
-    font-size: 1rem;
+    font-size: 0.95rem;
     color: var(--brown-light);
-    margin-bottom: 28px;
+    margin-bottom: 24px;
 }
 
 .hero-contact {
     display: flex;
     flex-wrap: wrap;
-    gap: 16px;
-    margin-bottom: 32px;
+    gap: 10px;
+    margin-bottom: 28px;
 }
 
 .contact-item {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-size: 0.9rem;
+    gap: 5px;
+    font-size: 0.85rem;
     color: var(--brown-light);
-    background: var(--warm-beige);
-    padding: 6px 14px;
+    background: rgba(245, 237, 227, 0.7);
+    padding: 5px 12px;
     border-radius: 20px;
 }
 
@@ -215,14 +258,14 @@ body {
 
 .hero-actions {
     display: flex;
-    gap: 16px;
+    gap: 14px;
 }
 
 .btn {
     display: inline-block;
-    padding: 12px 28px;
+    padding: 11px 26px;
     border-radius: 30px;
-    font-size: 0.95rem;
+    font-size: 0.93rem;
     font-weight: 500;
     text-decoration: none;
     transition: var(--transition);
@@ -253,24 +296,36 @@ body {
     transform: translateY(-2px);
 }
 
-.hero-avatar {
-    flex-shrink: 0;
-    position: relative;
-    z-index: 1;
+/* 滚动提示 */
+.scroll-hint {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--brown-light);
+    font-size: 0.78rem;
+    letter-spacing: 2px;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
 }
 
-.avatar-placeholder {
-    width: 200px;
-    height: 200px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, var(--terracotta), var(--peach));
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 3.5rem;
-    font-weight: 700;
-    color: var(--white);
-    box-shadow: 0 12px 40px rgba(198, 117, 77, 0.25);
+.scroll-arrow {
+    width: 20px;
+    height: 20px;
+    border-right: 2px solid var(--terracotta);
+    border-bottom: 2px solid var(--terracotta);
+    transform: rotate(45deg);
+    animation: scrollBounce 2s ease-in-out infinite;
+}
+
+@keyframes scrollBounce {
+    0%, 100% { transform: rotate(45deg) translate(0, 0); opacity: 0.5; }
+    50% { transform: rotate(45deg) translate(4px, 4px); opacity: 1; }
 }
 
 /* ===== 通用区块 ===== */
@@ -981,10 +1036,18 @@ body {
 /* ===== 响应式 ===== */
 @media (max-width: 900px) {
     .hero {
-        flex-direction: column-reverse;
+        min-height: 100svh;
+    }
+
+    .hero-overlay {
+        padding: 100px 20px 60px;
+        justify-content: center;
+    }
+
+    .hero-content {
+        max-width: 100%;
+        padding: 28px 24px;
         text-align: center;
-        gap: 40px;
-        padding: 100px 24px 60px;
     }
 
     .hero-name {
@@ -999,11 +1062,9 @@ body {
         justify-content: center;
     }
 
-    .avatar-placeholder {
-        width: 140px;
-        height: 140px;
-        font-size: 2.5rem;
-    }
+    .parallax-bg-1 { width: 300px; height: 300px; }
+    .parallax-bg-2 { width: 200px; height: 200px; }
+    .parallax-bg-3 { width: 120px; height: 120px; }
 
     .about-grid {
         grid-template-columns: repeat(2, 1fr);

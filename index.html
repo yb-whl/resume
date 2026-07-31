@@ -7,6 +7,14 @@
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- Three.js CDN -->
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+            }
+        }
+    </script>
 </head>
 <body>
     <!-- 导航栏 -->
@@ -26,34 +34,46 @@
         </div>
     </nav>
 
-    <!-- Hero 区域 -->
+    <!-- Hero 区域 - 3D 场景 -->
     <section id="hero" class="hero">
-        <canvas id="heroCanvas"></canvas>
-        <div class="hero-bg-shape"></div>
-        <div class="hero-content">
-            <p class="hero-greeting">👋 你好，我是</p>
-            <h1 class="hero-name">王晗鹭</h1>
-            <p class="hero-title">AI 新媒体运营</p>
-            <p class="hero-tagline">用 AI 驱动内容创作，全网浏览量 1000万+</p>
-            <div class="hero-contact">
-                <span class="contact-item">
-                    <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.36 11.36 0 003.58.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.36 11.36 0 00.57 3.58 1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>
-                    13944047423
-                </span>
-                <span class="contact-item">
-                    <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-                    wanghanlu2021@163.com
-                </span>
-                <span class="contact-item">🎓 内江师范学院 · 2026届</span>
-                <span class="contact-item">💰 期望薪资：8K-12K</span>
-            </div>
-            <div class="hero-actions">
-                <a href="#resume" class="btn btn-primary">查看简历</a>
-                <a href="#portfolio" class="btn btn-outline">作品集</a>
+        <!-- Three.js 画布容器 -->
+        <div id="three-container"></div>
+
+        <!-- 视差背景层 -->
+        <div class="parallax-layer parallax-bg-1"></div>
+        <div class="parallax-layer parallax-bg-2"></div>
+        <div class="parallax-layer parallax-bg-3"></div>
+
+        <!-- 人物信息覆盖层 -->
+        <div class="hero-overlay">
+            <div class="hero-content">
+                <p class="hero-greeting">👋 你好，我是</p>
+                <h1 class="hero-name">王晗鹭</h1>
+                <p class="hero-title">AI 新媒体运营</p>
+                <p class="hero-tagline">用 AI 驱动内容创作，全网浏览量 1000万+</p>
+                <div class="hero-contact">
+                    <span class="contact-item">
+                        <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.36 11.36 0 003.58.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11.36 11.36 0 00.57 3.58 1 1 0 01-.25 1.01l-2.2 2.2z"/></svg>
+                        13944047423
+                    </span>
+                    <span class="contact-item">
+                        <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                        wanghanlu2021@163.com
+                    </span>
+                    <span class="contact-item">🎓 内江师范学院 · 2026届</span>
+                    <span class="contact-item">💰 期望薪资：8K-12K</span>
+                </div>
+                <div class="hero-actions">
+                    <a href="#resume" class="btn btn-primary">查看简历</a>
+                    <a href="#portfolio" class="btn btn-outline">作品集</a>
+                </div>
             </div>
         </div>
-        <div class="hero-avatar">
-            <div class="avatar-placeholder">HL</div>
+
+        <!-- 滚动提示 -->
+        <div class="scroll-hint">
+            <span>向下滚动</span>
+            <div class="scroll-arrow"></div>
         </div>
     </section>
 
@@ -487,6 +507,7 @@
         </div>
     </footer>
 
+    <script type="module" src="three-scene.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
