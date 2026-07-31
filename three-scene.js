@@ -7,8 +7,8 @@ const hero = document.getElementById('hero');
 // --- 场景、相机、渲染器 ---
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(50, hero.offsetWidth / hero.offsetHeight, 0.1, 100);
-camera.position.set(1.2, 0.1, 7.5);
-camera.lookAt(0, 0, 0);
+camera.position.set(1.8, 0.1, 7.5);
+camera.lookAt(0.6, 0, 0);
 
 const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
 renderer.setSize(hero.offsetWidth, hero.offsetHeight);
@@ -66,32 +66,66 @@ scene.add(bgSphere);
 
 // --- 角色卡片组 ---
 const characterGroup = new THREE.Group();
+characterGroup.position.set(0.6, 0, 0); // 偏右放置
 scene.add(characterGroup);
 
-// 卡片平面（带圆角效果用 shader）
-const cardGeom = new THREE.PlaneGeometry(2.6, 3.4);
-const cardMat = new THREE.MeshStandardMaterial({
-    color: 0xffffff,
-    roughness: 0.3,
-    metalness: 0.05,
+// 卡片 - 用 ShaderMaterial 做椭圆软遮罩抠像
+const cardW = 3.0;
+const cardH = 3.8;
+const cardGeom = new THREE.PlaneGeometry(cardW, cardH);
+
+// 遮罩参数（椭圆形，聚焦人物）
+const maskUniforms = {
+    uTexture: { value: null },
+    uAspect: { value: cardW / cardH },
+    uCenterX: { value: 0.5 },   // 遮罩中心 X（0-1）
+    uCenterY: { value: 0.45 },  // 遮罩中心 Y（0-1）
+    uRadiusX: { value: 0.44 },  // 椭圆水平半径
+    uRadiusY: { value: 0.48 },  // 椭圆垂直半径
+    uFeather: { value: 0.15 },  // 羽化边缘
+};
+
+const cardMat = new THREE.ShaderMaterial({
+    uniforms: maskUniforms,
+    vertexShader: `
+        varying vec2 vUv;
+        void main() {
+            vUv = uv;
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+    `,
+    fragmentShader: `
+        varying vec2 vUv;
+        uniform sampler2D uTexture;
+        uniform float uCenterX;
+        uniform float uCenterY;
+        uniform float uRadiusX;
+        uniform float uRadiusY;
+        uniform float uFeather;
+        void main() {
+            vec4 texColor = texture2D(uTexture, vUv);
+            // 椭圆距离
+            float dx = (vUv.x - uCenterX) / uRadiusX;
+            float dy = (vUv.y - uCenterY) / uRadiusY;
+            float dist = sqrt(dx * dx + dy * dy);
+            // 软遮罩
+            float alpha = 1.0 - smoothstep(1.0 - uFeather, 1.0 + uFeather, dist);
+            // 中心微微提亮
+            float brightness = 1.0 + (1.0 - smoothstep(0.0, 0.7, dist)) * 0.08;
+            gl_FragColor = vec4(texColor.rgb * brightness, alpha);
+        }
+    `,
+    transparent: true,
+    depthWrite: false,
 });
 const card = new THREE.Mesh(cardGeom, cardMat);
-card.castShadow = true;
-card.receiveShadow = true;
 characterGroup.add(card);
-
-// 卡片边框
-const borderGeom = new THREE.EdgesGeometry(cardGeom);
-const borderMat = new THREE.LineBasicMaterial({ color: 0xd4a87c, transparent: true, opacity: 0.5 });
-const border = new THREE.LineSegments(borderGeom, borderMat);
-card.add(border);
 
 // 加载角色纹理
 const textureLoader = new THREE.TextureLoader();
 textureLoader.load('assets/avatar_character.jpg', (texture) => {
     texture.colorSpace = THREE.SRGBColorSpace;
-    cardMat.map = texture;
-    cardMat.color.set(0xffffff);
+    maskUniforms.uTexture.value = texture;
     cardMat.needsUpdate = true;
 });
 
@@ -112,13 +146,13 @@ function createRing(radius, tubeRadius, color, opacity) {
 }
 
 // 后方的环
-const ring1 = createRing(1.8, 0.015, 0xd4a87c, 0.5);
+const ring1 = createRing(2.0, 0.015, 0xd4a87c, 0.45);
 ring1.position.z = -0.8;
 ring1.rotation.x = Math.PI * 0.3;
 characterGroup.add(ring1);
 ornaments.push({ mesh: ring1, baseRotX: Math.PI * 0.3, speed: 0.3, offset: 0 });
 
-const ring2 = createRing(2.0, 0.01, 0xe8a87c, 0.35);
+const ring2 = createRing(2.2, 0.01, 0xe8a87c, 0.3);
 ring2.position.z = -0.5;
 ring2.rotation.x = Math.PI * 0.6;
 ring2.rotation.y = Math.PI * 0.2;
@@ -126,11 +160,17 @@ characterGroup.add(ring2);
 ornaments.push({ mesh: ring2, baseRotX: Math.PI * 0.6, speed: -0.4, offset: 1 });
 
 // 前方的环
-const ring3 = createRing(1.5, 0.012, 0xc6754d, 0.4);
+const ring3 = createRing(1.7, 0.012, 0xc6754d, 0.35);
 ring3.position.z = 0.6;
 ring3.rotation.x = Math.PI * 0.15;
 characterGroup.add(ring3);
 ornaments.push({ mesh: ring3, baseRotX: Math.PI * 0.15, speed: 0.5, offset: 2 });
+
+// 发光底环
+const glowRing = createRing(2.15, 0.04, 0xf0c9a0, 0.2);
+glowRing.position.z = -0.1;
+characterGroup.add(glowRing);
+ornaments.push({ mesh: glowRing, baseRotX: 0, speed: -0.2, offset: 3 });
 
 // --- 浮动粒子 ---
 const particlesGroup = new THREE.Group();
@@ -239,9 +279,9 @@ function animate() {
     bgMat.uniforms.uTime.value = time;
 
     // 相机微动
-    camera.position.x += (mouse.x * 0.3 - camera.position.x) * 0.02;
+    camera.position.x += (mouse.x * 0.3 - camera.position.x + 1.8) * 0.02;
     camera.position.y += (-mouse.y * 0.2 - camera.position.y + scrollProgress * 0.3) * 0.02;
-    camera.lookAt(0, 0, 0);
+    camera.lookAt(0.6, 0, 0);
 
     // 滚动视差
     updateParallax();
