@@ -7,12 +7,13 @@ const hero = document.getElementById('hero');
 // --- 场景、相机、渲染器 ---
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(50, hero.offsetWidth / hero.offsetHeight, 0.1, 100);
-camera.position.set(0, 0, 8);
+camera.position.set(1.2, 0.1, 7.5);
+camera.lookAt(0, 0, 0);
 
 const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
 renderer.setSize(hero.offsetWidth, hero.offsetHeight);
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-renderer.shadowMap.enabled = true;
+renderer.setClearColor(0x000000, 0);
 container.appendChild(renderer.domElement);
 
 // --- 灯光 ---
