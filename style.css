@@ -196,57 +196,83 @@ body {
 
 .hero-content {
     flex: 0 0 auto;
-    max-width: 480px;
+    max-width: 460px;
 }
 
-.hero-greeting {
-    font-size: 1.1rem;
-    color: var(--brown-light);
-    margin-bottom: 6px;
-}
-
-.hero-name {
-    font-size: 3.2rem;
-    font-weight: 700;
-    color: var(--brown);
-    line-height: 1.2;
-    margin-bottom: 8px;
-    letter-spacing: 4px;
-}
-
-.hero-title {
-    font-size: 1.3rem;
-    color: var(--terracotta);
+/* 职位标签 */
+.hero-badge {
+    display: inline-block;
+    font-size: 0.82rem;
     font-weight: 600;
-    margin-bottom: 6px;
-}
-
-.hero-tagline {
-    font-size: 0.95rem;
-    color: var(--brown-light);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    background: rgba(198, 117, 77, 0.08);
+    border: 1px solid rgba(198, 117, 77, 0.2);
+    padding: 6px 16px;
+    border-radius: 20px;
     margin-bottom: 24px;
 }
 
+.hero-name {
+    font-size: 3.6rem;
+    font-weight: 700;
+    color: var(--brown);
+    line-height: 1.15;
+    margin-bottom: 16px;
+    letter-spacing: 6px;
+}
+
+.hero-tagline {
+    font-size: 1.05rem;
+    color: var(--brown-light);
+    line-height: 1.7;
+    margin-bottom: 32px;
+}
+
+.hero-tagline strong {
+    color: var(--terracotta);
+    font-weight: 700;
+}
+
+/* 数据指标 */
+.hero-stats {
+    display: flex;
+    gap: 28px;
+    margin-bottom: 28px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid rgba(198, 117, 77, 0.15);
+}
+
+.hero-stat {
+    display: flex;
+    flex-direction: column;
+}
+
+.hero-stat-num {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--brown);
+    line-height: 1.2;
+}
+
+.hero-stat-label {
+    font-size: 0.78rem;
+    color: var(--brown-light);
+    margin-top: 2px;
+}
+
+/* 联系方式 */
 .hero-contact {
     display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
+    flex-direction: column;
+    gap: 8px;
     margin-bottom: 28px;
 }
 
 .contact-item {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    font-size: 0.85rem;
+    font-size: 0.88rem;
     color: var(--brown-light);
-    background: rgba(245, 237, 227, 0.7);
-    padding: 5px 12px;
-    border-radius: 20px;
-}
-
-.contact-item svg {
-    color: var(--terracotta);
 }
 
 .hero-actions {
@@ -1043,20 +1069,21 @@ body {
     }
 
     .hero-name {
-        font-size: 2.2rem;
-        letter-spacing: 2px;
-    }
-
-    .hero-title {
-        font-size: 1.1rem;
+        font-size: 2.4rem;
+        letter-spacing: 3px;
     }
 
     .hero-tagline {
-        font-size: 0.88rem;
+        font-size: 0.92rem;
+    }
+
+    .hero-stats {
+        justify-content: center;
+        gap: 24px;
     }
 
     .hero-contact {
-        justify-content: center;
+        align-items: center;
     }
 
     .hero-actions {
