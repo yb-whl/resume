@@ -7,8 +7,8 @@ const hero = document.getElementById('hero');
 // --- 场景、相机、渲染器 ---
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(50, hero.offsetWidth / hero.offsetHeight, 0.1, 100);
-camera.position.set(5.0, 0.0, 9.0);
-camera.lookAt(4.5, -0.1, 1.0);
+camera.position.set(2.0, 0.0, 9.0);
+camera.lookAt(0, 0, 0);
 
 const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
 renderer.setSize(hero.offsetWidth, hero.offsetHeight);
@@ -66,7 +66,7 @@ scene.add(bgSphere);
 
 // --- 角色卡片组 ---
 const characterGroup = new THREE.Group();
-characterGroup.position.set(4.5, -0.1, 1.0);
+characterGroup.position.set(5.5, -0.1, 1.5);
 scene.add(characterGroup);
 
 const cardW = 5.5;
@@ -277,9 +277,9 @@ function animate() {
     bgMat.uniforms.uTime.value = time;
 
     // 相机微动
-    camera.position.x += (mouse.x * 0.3 - camera.position.x + 5.0) * 0.02;
+    camera.position.x += (mouse.x * 0.3 - camera.position.x + 2.0) * 0.02;
     camera.position.y += (-mouse.y * 0.15 - camera.position.y + scrollProgress * 0.2) * 0.02;
-    camera.lookAt(4.5, -0.1, 1.0);
+    camera.lookAt(0, 0, 0);
 
     // 滚动视差
     updateParallax();
@@ -297,8 +297,8 @@ function handleResize() {
     renderer.setSize(w, h);
     // 小屏幕时缩小并居中
     const isMobile = w < 768;
-    characterGroup.position.set(isMobile ? 0.3 : 4.5, isMobile ? 0 : -0.1, isMobile ? 0 : 1.0);
-    characterGroup.scale.setScalar(isMobile ? 0.5 : 1);
+    characterGroup.position.set(isMobile ? 0.3 : 5.5, isMobile ? 0 : -0.1, isMobile ? 0 : 1.5);
+    characterGroup.scale.setScalar(isMobile ? 0.45 : 1);
 }
 window.addEventListener('resize', handleResize);
 handleResize();
