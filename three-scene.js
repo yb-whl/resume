@@ -109,9 +109,8 @@ const cardMat = new THREE.ShaderMaterial({
             float dist = sqrt(dx * dx + dy * dy);
             // 软遮罩
             float alpha = 1.0 - smoothstep(1.0 - uFeather, 1.0 + uFeather, dist);
-            // 中心微微提亮
-            float brightness = 1.0 + (1.0 - smoothstep(0.0, 0.7, dist)) * 0.08;
-            gl_FragColor = vec4(texColor.rgb * brightness, alpha);
+            // 保持原图亮度
+            gl_FragColor = vec4(texColor.rgb, alpha);
         }
     `,
     transparent: true,
