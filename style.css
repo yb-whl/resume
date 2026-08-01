@@ -232,6 +232,56 @@ body {
     font-weight: 700;
 }
 
+/* 数据亮点 */
+.hero-highlights {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.highlight-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.highlight-num {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--brown);
+    line-height: 1.3;
+}
+
+.highlight-label {
+    font-size: 0.75rem;
+    color: var(--brown-light);
+}
+
+.highlight-divider {
+    width: 1px;
+    height: 32px;
+    background: rgba(198, 117, 77, 0.25);
+    border-radius: 1px;
+}
+
+/* 技能标签行 */
+.hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.hero-tags span {
+    font-size: 0.8rem;
+    color: var(--terracotta);
+    background: rgba(198, 117, 77, 0.07);
+    border: 1px solid rgba(198, 117, 77, 0.15);
+    padding: 4px 12px;
+    border-radius: 16px;
+    font-weight: 500;
+}
+
 /* 联系方式 */
 .hero-contact {
     display: flex;
@@ -1067,6 +1117,14 @@ body {
     }
 
     .hero-actions {
+        justify-content: center;
+    }
+
+    .hero-highlights {
+        justify-content: center;
+    }
+
+    .hero-tags {
         justify-content: center;
     }
 
