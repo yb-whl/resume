@@ -87,6 +87,25 @@ if (heroTagline) {
 
 console.log('🦊 王晗鹭的个人网站已就绪 — 感谢你的访问！');
 
+// ===== Motion.dev 人物淡入上浮动画 =====
+const avatarEl = document.getElementById('heroAvatar');
+const MotionLib = window.Motion || window.motion;
+
+if (MotionLib && MotionLib.animate) {
+    MotionLib.animate(
+        avatarEl,
+        { opacity: 1, y: [40, 0] },
+        { duration: 0.8, easing: [0.25, 0.46, 0.45, 0.94] }
+    );
+} else {
+    // 降级 CSS 动画
+    avatarEl.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+    requestAnimationFrame(() => {
+        avatarEl.style.opacity = '1';
+        avatarEl.style.transform = 'translateY(0)';
+    });
+}
+
 // ===== 图片灯箱 =====
 function openLightbox(src) {
     // 移除已有灯箱
